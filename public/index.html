@@ -1,0 +1,29 @@
+<!doctype html>
+<html ng-app="waApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WhatsApp Integration Form</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="FormCtrl as vm">
+  <div class="container">
+    <h1>Send WhatsApp Message</h1>
+    <form ng-submit="vm.send()">
+      <label>Phone number (international, e.g. 15551234567)</label>
+      <input type="text" ng-model="vm.form.to" required>
+
+      <label>Message</label>
+      <textarea ng-model="vm.form.message" required></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+
+    <div class="status" ng-if="vm.status">
+      <pre>{{vm.status | json}}</pre>
+    </div>
+  </div>
+</body>
+</html>
